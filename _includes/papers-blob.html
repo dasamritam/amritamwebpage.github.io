@@ -1,0 +1,56 @@
+{%- comment -%}
+Reads publications.md, which the scheduled job rebuilds from Google Scholar, joins it with
+_data/papers.yml and returns one record per paper. Records end with @@@, fields with |||:
+0 year, 1 section, 2 slug, 3 title, 4 authors, 5 venue, 6 link, 7 tool, 8 domains
+{%- endcomment -%}
+{%- assign source = site.pages | where: "name", "publications.md" | first -%}
+{%- assign map = site.data.papers -%}
+{%- assign sections = source.content | split: "<h3>" -%}
+{%- for sec in sections offset: 1 -%}
+  {%- assign section = sec | split: " (" | first | strip -%}
+  {%- assign years = sec | split: "<h2>" -%}
+  {%- if years.size == 1 -%}{%- assign years = sec | prepend: "@<h2></h2>" | split: "<h2>" -%}{%- endif -%}
+  {%- for yr in years offset: 1 -%}
+    {%- assign year = yr | split: "</h2>" | first | strip -%}
+    {%- assign items = yr | split: "<li>" -%}
+    {%- for raw in items offset: 1 -%}
+      {%- assign li = raw | split: "</li>" | first -%}
+      {%- assign halves = li | split: 'title-italic">' -%}
+      {%- assign title = halves[1] | split: "</span>" | first | strip -%}
+      {%- assign slug = title | slugify -%}
+      {%- assign link = "" -%}
+      {%- if halves[0] contains 'href="' -%}{%- assign link = halves[0] | split: 'href="' | last | split: '"' | first -%}{%- endif -%}
+      {%- assign entry = map.papers[slug] -%}
+      {%- assign show = true -%}
+      {%- if title == "Unknown Title" -%}
+        {%- assign entry = nil -%}{%- assign show = false -%}
+        {%- for u in map.untitled -%}{%- if link contains u.match -%}{%- assign entry = u -%}{%- assign show = true -%}{%- endif -%}{%- endfor -%}
+      {%- endif -%}
+      {%- if entry.hide -%}{%- assign show = false -%}{%- endif -%}
+      {%- if show -%}
+        {%- if entry.title -%}{%- assign title = entry.title -%}{%- assign slug = title | slugify -%}{%- endif -%}
+        {%- assign authors = halves[0] | split: "📄" | last | replace: '<span class="author-highlight">A. Das</span>', '<strong>A. Das</strong>' | remove: "</a>" | remove: "</span>" | remove: '<span class="' | strip -%}
+        {%- assign last = authors | slice: -1, 1 -%}
+        {%- if last == "." -%}{%- assign n = authors | size | minus: 1 -%}{%- assign authors = authors | slice: 0, n -%}{%- endif -%}
+        {%- if authors.size > 420 -%}
+          {%- assign names = authors | split: ", " -%}{%- assign rest = names.size | minus: 4 -%}
+          {%- capture authors -%}{{ names[0] }}, {{ names[1] }}, {{ names[2] }}, <strong>A. Das</strong> and {{ rest }} others{%- endcapture -%}
+        {%- endif -%}
+        {%- assign venue = halves[1] | split: 'class="venue">' | last | split: "</span>" | first | strip -%}
+        {%- capture twice -%}, {{ year }}, {{ year }}{%- endcapture -%}{%- capture once -%}, {{ year }}{%- endcapture -%}
+        {%- assign venue = venue | replace: twice, once -%}
+        {%- assign oneline = venue | strip_newlines -%}
+        {%- if venue.size > 200 or oneline != venue -%}{%- assign venue = year -%}{%- endif -%}
+        {%- if entry.venue -%}{%- assign venue = entry.venue -%}{%- endif -%}
+        {%- if entry.link == "none" -%}{%- assign link = "" -%}{%- elsif entry.link -%}{%- assign link = entry.link -%}{%- endif -%}
+        {%- assign sect = entry.section | default: section -%}
+        {%- assign tool = entry.tool -%}{%- assign apps = entry.apps | join: " " -%}
+        {%- unless entry -%}
+          {%- if li contains 'class="tag pde"' -%}{%- assign tool = "t1" -%}{%- elsif li contains 'class="tag nonlinear"' -%}{%- assign tool = "t3" -%}{%- elsif li contains 'class="tag ml"' -%}{%- assign tool = "t2" -%}{%- endif -%}
+          {%- if li contains 'class="tag fault"' -%}{%- assign apps = "fault" -%}{%- endif -%}
+        {%- endunless -%}
+        {{- year }}|||{{ sect }}|||{{ slug }}|||{{ title }}|||{{ authors }}|||{{ venue }}|||{{ link }}|||{{ tool }}|||{{ apps }}@@@
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}

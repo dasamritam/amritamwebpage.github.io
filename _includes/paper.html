@@ -1,0 +1,7 @@
+{%- comment -%} One paper. Takes include.rec, a record of papers-blob.html, and include.mark to show the tool's mark. {%- endcomment -%}
+{%- assign f = include.rec | split: "|||" -%}
+{%- assign tl = site.data.programme.tools | where: "key", f[7] | first -%}
+<li class="paper{% if f[7] != '' %} {{ f[7] }}{% endif %}" data-tool="{{ f[7] }}" data-domain="{{ f[8] }}">
+{%- if include.mark -%}<span class="mark"{% if tl %} title="{{ tl.short }}"{% endif %}>{% if tl %}{% include glyph.html key=tl.key %}<span class="sr">{{ tl.short }}: </span>{% endif %}</span>{%- endif -%}
+<div><p class="paper-title">{% if f[6] != "" %}<a href="{{ f[6] }}">{{ f[3] }}</a>{% else %}{{ f[3] }}{% endif %}</p>
+<p class="paper-meta">{{ f[4] }}. {{ f[5] }}</p></div></li>

@@ -1,0 +1,27 @@
+# The results shown on the home page, one line each on what the paper established.
+- tool: t1
+  title: "Dual representations and H∞-optimal control of partial differential equations"
+  venue: "IEEE Transactions on Automatic Control, 2026"
+  link: https://doi.org/10.1109/TAC.2026.3666695
+  text: "Convex synthesis of H∞-optimal controllers for coupled ODE and PDE systems in which no step discretizes the model."
+- tool: t3
+  title: "Scaled relative graph analysis of Lur'e systems and the generalized circle criterion"
+  venue: "European Control Conference, 2025"
+  award: "Outstanding Paper Award"
+  link: https://doi.org/10.23919/ECC65951.2025.11187068
+  text: "Recovers the circle criterion graphically and sharpens it. It opened the way to amplitude-dependent Bode diagrams and a bandwidth for nonlinear loops."
+- tool: t2
+  title: "Soft sensing-based in situ control of thermo-fluidic processes in DoD inkjet printing"
+  venue: "IEEE Transactions on Control Systems Technology, 2021"
+  link: https://doi.org/10.1109/TCST.2021.3087576
+  text: "The jetting mechanism of a printhead becomes its own temperature sensor and heater, so the liquid temperature is controlled with no added hardware."
+- tool: t3
+  title: "Oscillations in mixed-feedback systems"
+  venue: "Systems & Control Letters, 2022"
+  link: https://doi.org/10.1016/j.sysconle.2022.105289
+  text: "How competing positive and negative feedback produce oscillation in excitable circuits, the analytical basis of the work on neurostimulation."
+- tool: t1
+  title: "PIETOOLS"
+  venue: "American Control Conference, 2020, and open-source software"
+  link: http://control.asu.edu/pietools/
+  text: "A MATLAB toolbox for partial integral operators that turned the theory into software other groups can use."

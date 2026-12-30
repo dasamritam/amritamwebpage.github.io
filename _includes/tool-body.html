@@ -1,0 +1,28 @@
+{%- comment -%} One of the four tools: include.tool is an entry of programme.yml. {%- endcomment -%}
+{%- assign tb = include.tool -%}
+<div class="tool-panel {{ tb.key }}">{% include glyph.html key=tb.key %}
+<h2 id="{{ tb.key }}-h">{{ tb.name }}</h2>
+<p>{{ tb.terms }}</p></div>
+<div class="tool-text">
+<p class="tool-lede">{{ tb.text }}</p>
+<h3>Used in</h3>
+<ul class="chips">
+{%- for a in site.data.programme.apps -%}{%- if tb.apps contains a.key -%}<li><a class="chip" href="{{ '/research/' | relative_url }}#{{ a.key }}">{% include glyph.html key=a.key %}{{ a.name }}</a></li>{%- endif -%}{%- endfor -%}
+</ul>
+{%- capture names -%}{%- for g in site.data.people.groups -%}{%- for p in g.people -%}{%- if p.tool == tb.key -%}{{ p.name }}@{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+{%- if names != "" -%}{%- assign nl = names | split: "@" -%}
+<h3>In the lab</h3>
+<p>{{ nl | array_to_sentence_string }}</p>
+{%- endif -%}
+{%- if tb.builds_on -%}
+<h3>Results it builds on</h3>
+<ul class="papers">
+{%- capture blob -%}{%- include_cached papers-blob.html -%}{%- endcapture -%}{%- assign recs = blob | split: "@@@" -%}
+{%- for b in tb.builds_on -%}{%- for r in recs -%}{%- assign g = r | split: "|||" -%}{%- if g[2] == b -%}{%- include paper.html rec=r -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+</ul>
+{%- else -%}
+<h3>Recent papers</h3>
+{% include paper-list.html tool=tb.key limit=4 %}
+<p><a class="go" href="{{ '/publications/' | relative_url }}?tool={{ tb.key }}">All {{ paper_count }} papers with this tool</a></p>
+{%- endif -%}
+</div>

@@ -1,0 +1,202 @@
+# How each paper on the Publications page maps to the programme in programme.yml.
+#
+# publications.md is rebuilt from Google Scholar by the scheduled job, so nothing is edited
+# there. A paper is matched here by its title in lower case, words joined by hyphens.
+# A new paper without an entry still appears, under the job's own topic tags.
+#   tool    t1, t2, t3 or t4
+#   apps    application domains
+#   link    replaces the link that the job found
+#   title   replaces the title that the job found
+#   section replaces the section that the job chose (Journals, Conferences, Book Chapters,
+#           Preprints, PhD Thesis or Other)
+#   hide    true leaves the entry out of the site
+
+papers:
+  a-digital-twin-for-controlling-thermo-fluidic-processes:
+    tool: t1
+    apps: [print]
+  data-driven-learning-of-lpv-surrogate-models-of-fuel-sloshing:
+    tool: t2
+    apps: [aero]
+  learning-surrogate-lpv-state-space-models-with-uncertainty-quantification:
+    tool: t2
+  rhyme-xt-a-neural-operator-for-spatiotemporal-control-systems:
+    tool: t2
+    link: https://arxiv.org/abs/2603.17867
+  amplitude-dependent-bode-diagrams-via-scaled-relative-graphs:
+    tool: t3
+  bayesian-optimization-based-grid-point-allocation-for-lpv-and-robust-control:
+    tool: t2
+  pietools-2024-user-manual:
+    tool: t1
+  reset-controller-analysis-and-design-for-unstable-linear-plants-using-scaled-relative-graphs:
+    tool: t3
+  computing-the-hard-scaled-relative-graph-of-lti-systems:
+    tool: t3
+  scaled-relative-graph-analysis-of-general-interconnections-of-siso-nonlinear-systems:
+    tool: t3
+  on-traffic-an-operator-learning-framework-for-online-traffic-flow-estimation-and-uncertainty-quantification-from-lagrangian-sensors:
+    tool: t2
+  tensor-based-reduction-of-linear-parameter-varying-state-space-models:
+    tool: t2
+  fault-localisation-in-infinite-dimensional-linear-electrical-networks:
+    tool: t1
+    apps: [fault]
+  moving-boundary-port-hamiltonian-systems:
+    tool: t1
+  analysis-of-non-square-nonlinear-mimo-systems-using-scaled-relative-graphs:
+    tool: t3
+  scaled-relative-graph-analysis-of-lur-e-systems-and-the-generalized-circle-criterion:
+    tool: t3
+  on-the-reduction-of-linear-parameter-varying-state-space-models:
+    tool: t2
+  learning-based-design-of-luenberger-observers-for-autonomous-nonlinear-systems:
+    tool: t2
+  splitting-algorithms-and-circuit-analysis:
+    tool: t3
+  representation-and-stability-analysis-of-pde-ode-coupled-systems:
+    tool: t1
+  dual-representations-and-optimal-control-of-partial-differential-equations:
+    tool: t1
+    title: "Dual Representations and H∞-Optimal Control of Partial Differential Equations"
+  frequency-domain-bounds-for-the-multiconductor-telegrapher-s-equation:
+    tool: t1
+    apps: [fault]
+  bio-inspired-microchanneled-artificial-skin-for-multi-modal-human-machine-interfaces:
+    hide: true # by a different A. Das
+  extension-of-the-partial-integral-equation-representation-to-gpde-input-output-systems:
+    tool: t1
+    link: https://doi.org/10.1109/TAC.2024.3505954
+  oscillations-in-mixed-feedback-systems:
+    tool: t3
+    apps: [clin]
+  a-closed-form-solution-to-estimate-space-dependent-parameters-in-heat-and-mass-transport:
+    tool: t1
+    apps: [fusion]
+  a-closed-form-solution-to-estimate-spatially-varying-parameters-in-heat-and-mass-transport:
+    tool: t1
+    apps: [fusion]
+    link: https://doi.org/10.1109/LCSYS.2020.3042933
+  soft-sensing-based-in-situ-control-of-thermo-fluidic-processes-in-dod-inkjet-printing:
+    tool: t2
+    apps: [print]
+  structural-thermal-optical-performance-analysis-of-high-power-electron-cyclotron-mirrors:
+    section: Journals
+    tool: t1
+    apps: [fusion]
+  a-digital-twin-of-evaporative-thermo-fluidic-process-in-the-fixation-unit-of-dod-inkjet-printers:
+    section: Journals
+    tool: t2
+    apps: [print]
+    link: https://doi.org/10.1016/j.mechatronics.2026.103558
+  a-μ-analysis-and-synthesis-framework-for-partial-integral-equations-using-iqcs:
+    tool: t1
+  flumen-learning-flow-functions-for-surrogate-modelling-of-control-systems:
+    tool: t2
+  graphical-analysis-of-nonlinear-multivariable-feedback-systems:
+    tool: t3
+  nonlinear-bandwidth-and-bode-diagrams-based-on-scaled-relative-graphs:
+    tool: t3
+  automated-linear-parameter-varying-modeling-of-nonlinear-systems-a-global-embedding-approach:
+    tool: t2
+  on-the-fly-surrogation-for-complex-nonlinear-dynamics:
+    tool: t2
+  effect-of-weight-distribution-and-active-safety-systems-on-electric-vehicle-performance:
+    section: Journals
+    tool: t2
+    apps: [mecha]
+  low-order-linear-parameter-varying-approximations-for-nonlinear-controller-design-for-flows:
+    tool: t2
+  learning-flow-functions-of-spiking-systems:
+    tool: t2
+    apps: [clin]
+    link: https://arxiv.org/abs/2312.11913
+  physics-informed-learning-of-neural-activity-in-a-brain-on-chip-device:
+    tool: t2
+    apps: [clin]
+  a-digital-twin-of-evaporative-thermo-fluidic-process-in-fixation-unit-of-dod-inkjet-printers:
+    section: Other
+    tool: t2
+    apps: [print]
+  analysis-and-synthesis-of-oscillating-relay-feedback-circuits:
+    section: Other
+    tool: t3
+  data-driven-identification-of-non-linear-distributed-parameter-systems:
+    tool: t2
+  adaptive-fault-diagnosis-in-metaljet-based-additive-manufacturing:
+    tool: t2
+    apps: [fault]
+    title: "Adaptive fault diagnosis in metaljet-based additive manufacturing"
+  physics-informed-learning-of-the-inkjet-printer-fixation-process:
+    tool: t2
+    apps: [print]
+    link: none # the job's link goes to another paper
+    title: "Physics-informed learning of the inkjet printer fixation process"
+  universal-approximation-of-flows-of-control-systems-by-recurrent-neural-networks:
+    tool: t2
+  electrical-fault-localisation-over-a-distributed-parameter-transmission-line:
+    tool: t1
+    apps: [fault]
+  learning-flow-functions-from-data-with-applications-to-nonlinear-oscillators:
+    tool: t2
+  high-accuracy-pointing-control-during-on-orbit-satellite-refuelling:
+    tool: t2
+    apps: [aero]
+  representation-of-linear-pdes-with-spatial-integral-terms-as-partial-integral-equations:
+    tool: t1
+  a-linear-least-squares-approach-to-estimate-space-dependent-parameters-in-heat-and-mass-transport:
+    tool: t1
+    apps: [fusion]
+  pietools-2021a:
+    tool: t1
+  pietools-a-matlab-toolbox-for-manipulation-and-optimization-of-partial-integral-operators:
+    tool: t1
+  duality-and-h-optimal-control-of-coupled-ode-pde-systems:
+    tool: t1
+  robust-analysis-of-uncertain-ode-pde-systems-using-pi-multipliers-pies-and-lpis:
+    tool: t1
+  complex-gaussian-process-regression-for-estimating-spatially-varying-coefficients-in-thermal-transport:
+    tool: t1
+    apps: [fusion]
+  a-generalized-lmi-formulation-for-input-output-analysis-of-linear-systems-of-odes-coupled-with-pdes:
+    tool: t1
+  ℋ-optimal-estimation-for-linear-coupled-pde-systems:
+    tool: t1
+  discussion-paper-a-new-mathematical-framework-for-representation-and-analysis-of-coupled-pdes:
+    tool: t1
+  frequency-domain-estimation-of-spatially-varying-parameters-in-heat-and-mass-transport:
+    tool: t1
+    apps: [fusion]
+  sensorless-field-oriented-estimation-of-hybrid-stepper-motors-in-high-performance-paper-handling:
+    tool: t2
+    apps: [print, mecha]
+  model-approximation-of-thermo-fluidic-diffusion-processes-in-spatially-interconnected-structures:
+    tool: t2
+    apps: [fusion, print]
+  neutral-avicelase-from-serratia-marcescens-with-denim-biofinishing-potential:
+    hide: true # by a different A. Das
+  optimal-trajectory-tracking-control-for-automated-guided-vehicles:
+    tool: t2
+    apps: [mecha]
+  homogenization-techniques-and-estimation-of-material-parameters-in-distributed-structures:
+    hide: true # by a different A. Das
+  climate-change-mitigation-adaptation-and-resilience-challenges-and-opportunities-for-the-control-systems-community:
+    section: Journals
+
+# Entries that the job saves as "Unknown Title", matched by a part of their link.
+# One without an entry here is left out of the site until its title is known.
+untitled:
+  - match: "arxiv.org/abs/2208.13104"
+    title: "Dual Representations and H∞-Optimal Control of Partial Differential Equations"
+    tool: t1
+  - match: "dZ1NkwoAAAAJ:7PzlFSSx8tAC"
+    title: "Learning Flows of Control Systems"
+    tool: t2
+    link: https://neurips.cc/virtual/2022/59896
+  - match: "dZ1NkwoAAAAJ:R3hNpaxXUhUC"
+    title: "Modelgebaseerd regelen van thermische effecten in inkjetprinters"
+    venue: "Mechatronica & Machinebouw, 2019"
+    section: Other
+    tool: t2
+    apps: [print]
+    link: https://hightechsystems.nl/artikel/modelgebaseerd-regelen-van-thermische-effecten-in-inkjetprinters/

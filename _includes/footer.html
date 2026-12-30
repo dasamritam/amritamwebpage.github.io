@@ -1,44 +1,20 @@
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-
-    {% unless site.atom_feed.hide %}
-      <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endunless %}
-  </ul>
+<footer class="site-foot">
+<div class="foot-in">
+<div class="foot-contact">
+<p class="foot-lead"><a href="mailto:am.das@tue.nl">am.das@tue.nl</a></p>
+<ul>
+{%- for l in site.author.links -%}{%- unless l.url contains "mailto:" -%}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{%- endunless -%}{%- endfor -%}
+</ul>
 </div>
-
-<div class="page__footer-copyright"> &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. Projects are (partially) funded by </div>
-
-<!-- New div for images -->
-<div class="page__footer-images">
-  <img src="/images/logos/TU.png" alt="TUe" style="max-width: 80px; height: auto; margin-right: 30px;">
-  <img src="/images/logos/canon.png" alt="canon" style="max-width: 100px; height: auto; margin-right: 30px;">
-  <img src="/images/logos/ESA.png" alt="eu" style="max-width: 140px; height: auto; margin-right: 30px;">
-  <img src="/images/logos/eu.jpg" alt="eu" style="max-width: 80px; height: auto; margin-right: 30px;">
-  <!-- Add more images as needed -->
+<div class="foot-fund">
+<p>Projects are partially funded by</p>
+<ul>
+<li><img src="{{ '/images/logos/TU.png' | relative_url }}" alt="Eindhoven University of Technology" class="white" width="510" height="255" loading="lazy"></li>
+<li><img src="{{ '/images/logos/canon.png' | relative_url }}" alt="Canon" class="white" width="256" height="256" loading="lazy"></li>
+<li><img src="{{ '/assets/site/esa.png' | relative_url }}" alt="European Space Agency" class="white" width="600" height="377" loading="lazy"></li>
+<li><img src="{{ '/images/logos/eu.jpg' | relative_url }}" alt="European Union" width="600" height="401" loading="lazy"></li>
+</ul>
 </div>
-
-<style>
-  .page__footer-images {
-    display: flex-start;
-    justify-content: center;
-    gap: 80px; /* Space between images */
-    margin-top: 1px; /* Space above images */
-  }
-
-  .page__footer-images img {
-    /* max-width: 100px; Adjust size as needed */
-    height: auto;
-  }
-</style>
+<p class="foot-copy">© {{ site.time | date: '%Y' }} {{ site.name }}</p>
+</div>
+</footer>

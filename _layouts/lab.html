@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign L = site.data.people -%}
+<div class="page-head">
+<h1>{{ page.title }}</h1>
+<div class="prose">{{ content }}</div>
+</div>
+<section class="people people-lead" aria-labelledby="lead-h">
+<h2 id="lead-h">Lab lead</h2>
+<ul><li><img src="{{ '/assets/site/' | append: L.lead.photo | relative_url }}" alt="Portrait of {{ L.lead.name }}" width="320" height="400"><div><h3>{{ L.lead.name }}</h3></div></li></ul>
+</section>
+{%- for g in L.groups -%}
+<section class="people" aria-labelledby="{{ g.name | slugify }}">
+<h2 id="{{ g.name | slugify }}">{{ g.name }}</h2>
+<ul>
+{%- for p in g.people -%}{%- assign tl = site.data.programme.tools | where: "key", p.tool | first -%}
+<li><img src="{{ '/assets/site/' | append: p.photo | relative_url }}" alt="Portrait of {{ p.name }}" width="360" height="432" loading="lazy">
+<div><h3><a href="{{ p.url }}">{{ p.name }}</a></h3>
+<p>{{ p.topic }}</p>
+{%- if p.with -%}<p class="paper-meta">With {{ p.with }}</p>{%- endif -%}
+<p><a class="chip {{ tl.key }}" href="{{ '/research/' | relative_url }}#{{ tl.key }}">{% include glyph.html key=tl.key %}{{ tl.short }}</a></p></div></li>
+{%- endfor -%}
+</ul>
+</section>
+{%- endfor -%}

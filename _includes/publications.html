@@ -1,0 +1,37 @@
+{%- comment -%} The Publications page, drawn from the generated publications.md. {%- endcomment -%}
+{%- assign P = site.data.programme -%}
+{%- capture blob -%}{%- include_cached papers-blob.html -%}{%- endcapture -%}
+{%- assign recs = blob | split: "@@@" -%}
+<div class="page-head pubs-head">
+<h1>{{ page.title }}</h1>
+<form class="filters" id="filters" hidden>
+<details id="filter-box" open><summary>Filter by theory or application</summary>
+<fieldset><legend>Theory</legend>
+{%- for t in P.tools -%}<label class="chip {{ t.key }}"><input type="checkbox" name="tool" value="{{ t.key }}">{% include glyph.html key=t.key %}{{ t.short }}</label>{%- endfor -%}
+</fieldset>
+<fieldset><legend>Applications</legend>
+{%- for a in P.apps -%}<label class="chip"><input type="checkbox" name="domain" value="{{ a.key }}">{% include glyph.html key=a.key %}{{ a.name }}</label>{%- endfor -%}
+</fieldset>
+</details>
+<p class="filter-state"><span id="filter-count" role="status"></span> <button type="reset" id="filter-reset" hidden>Show all papers</button></p>
+</form>
+</div>
+{%- assign order = "Journals,Conferences,Book Chapters,Preprints,PhD Thesis,Other" | split: "," -%}
+{%- for r in recs -%}{%- assign g = r | split: "|||" -%}{%- unless order contains g[1] -%}{%- assign order = order | push: g[1] -%}{%- endunless -%}{%- endfor -%}
+{%- for o in order -%}
+{%- capture mine -%}{%- for r in recs -%}{%- assign g = r | split: "|||" -%}{%- if g[1] == o -%}{{ r }}@@@{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if mine != "" -%}
+{%- assign mine = mine | split: "@@@" | sort | reverse -%}
+<section class="pubs" aria-labelledby="{{ o | slugify }}">
+<h2 id="{{ o | slugify }}">{{ o | capitalize | replace: "Phd thesis", "PhD thesis" }}</h2>
+<div>
+{%- assign y = "" -%}
+{%- for r in mine -%}{%- assign g = r | split: "|||" -%}
+{%- if g[0] != y -%}{%- unless forloop.first -%}</ul></div>{%- endunless -%}{%- assign y = g[0] -%}<div class="pubs-year"><h3>{{ y }}</h3><ul class="papers">{%- endif -%}
+{%- include paper.html rec=r mark=true -%}
+{%- endfor -%}</ul></div>
+</div>
+</section>
+{%- endif -%}
+{%- endfor -%}
+<script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>

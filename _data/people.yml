@@ -1,0 +1,47 @@
+# Members of the lab. tool and apps refer to programme.yml.
+lead:
+  name: "Amritam Das"
+  photo: amritam-320.webp
+
+groups:
+  - name: "Doctoral candidates"
+    people:
+      - name: "Javi Olucha Delgado"
+        photo: javi.webp
+        url: "https://scholar.google.com/citations?hl=it&user=zMM1AJ4AAAAJ&view_op=list_works&sortby=pubdate"
+        topic: "Online model surrogation"
+        with: "Roland Tóth"
+        tool: t2
+        apps: [aero]
+      - name: "Julius Krebbekx"
+        photo: julius.webp
+        url: "https://scholar.google.com/citations?user=Fk_c6L4AAAAJ&hl=en"
+        topic: "Nonlinear performance shaping"
+        with: "Roland Tóth"
+        tool: t3
+      - name: "Miguel Aguiar"
+        photo: miguel.webp
+        url: "https://scholar.google.com/citations?user=9LxTyZMAAAAJ&hl=en"
+        topic: "Nonlinear operator learning"
+        with: "Karl H. Johansson, KTH"
+        tool: t2
+      - name: "Shiyuan Piao"
+        photo: shiyuan.webp
+        url: "https://ieeexplore.ieee.org/author/946276725921753"
+        topic: "Physics-guided learning for control"
+        with: "Roland Tóth"
+        tool: t2
+        apps: [semi]
+  - name: "MSc students"
+    people:
+      - name: "Marijn Ruiter"
+        photo: marijn.webp
+        url: "https://nl.linkedin.com/in/marijn-ruiter-705043252"
+        topic: "Spatio-temporal operator learning"
+        tool: t2
+      - name: "Aryan Shyam Savant"
+        photo: aryan.webp
+        url: "https://nl.linkedin.com/in/aryan-shyam-savant-850259157"
+        topic: "Fault diagnosis in EUV lithography machines"
+        tool: t2
+        apps: [semi, fault]

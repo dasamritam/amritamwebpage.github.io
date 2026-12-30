@@ -21,5 +21,5 @@ The 2022 Netcon Workshop (DCS-KTH) took place on June 30 at the open-air museum 
 
 The organizers of the event did a great job, planning also fun social activities!
 
-![teamphoto](../assets/2022Netcon-teamphoto.jpg)
+![teamphoto](/assets/2022Netcon-teamphoto.jpg)
 

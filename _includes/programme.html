@@ -1,0 +1,44 @@
+{%- comment -%} The programme drawn as an interconnection. All text comes from _data/programme.yml. {%- endcomment -%}
+{%- assign P = site.data.programme -%}
+<section class="prog" aria-label="Research programme">
+<style>
+{%- for t in P.tools %}
+.prog:has([data-k="{{ t.key }}"]:is(:hover,:focus-visible)) :is(.tool:not([data-k="{{ t.key }}"]),.app:not([data-tools~="{{ t.key }}"])){opacity:.42}
+.prog:has([data-k="{{ t.key }}"]:is(:hover,:focus-visible)) .wire:not([data-w~="{{ t.key }}"]){opacity:.25}
+.prog:has([data-k="{{ t.key }}"]:is(:hover,:focus-visible)) .fan .wire[data-w~="{{ t.key }}"]{stroke:var(--{{ t.key }});stroke-width:2.5}
+{%- endfor -%}
+{%- for a in P.apps %}
+.prog:has([data-k="{{ a.key }}"]:is(:hover,:focus-visible)) :is(.app:not([data-k="{{ a.key }}"]),.tool:not([data-apps~="{{ a.key }}"])){opacity:.42}
+.prog:has([data-k="{{ a.key }}"]:is(:hover,:focus-visible)) .wire:not([data-w~="{{ a.key }}"]){opacity:.25}
+.prog:has([data-k="{{ a.key }}"]:is(:hover,:focus-visible)) .fan .wire[data-w~="{{ a.key }}"]{stroke:var(--ink);stroke-width:2.5}
+{%- endfor %}
+</style>
+<h2 class="prog-h prog-h-tools">Theory: four tools</h2>
+<ul class="tools">
+{%- for t in P.tools -%}
+<li><a class="tool {{ t.key }}" data-k="{{ t.key }}" data-apps="{{ t.apps | join: ' ' }}" href="{{ '/research/' | relative_url }}#{{ t.key }}">{% include glyph.html key=t.key %}<span class="tool-name">{{ t.name }}</span><span class="tool-terms">{{ t.brief }}</span></a></li>
+{%- endfor -%}
+</ul>
+<svg class="wires merge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+{%- for t in P.tools -%}{%- assign y = forloop.index0 | times: 2 | plus: 1 | times: 50.0 | divided_by: P.tools.size -%}
+<path class="wire" data-w="{{ t.key }} {{ t.apps | join: ' ' }}" style="stroke:var(--{{ t.key }})" d="M0,{{ y }} C62,{{ y }} 38,50 100,50"/>
+{%- endfor -%}</svg>
+<div class="hub">
+<p class="hub-name">{{ P.line.name | replace: "multi-physics", '<span class="nb">multi-physics</span>' }}</p>
+{% include trace.html %}
+<p class="hub-claim">{{ P.line.claim }}</p>
+</div>
+<svg class="wires fan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+{%- for a in P.apps -%}{%- assign y = forloop.index0 | times: 2 | plus: 1 | times: 50.0 | divided_by: P.apps.size | round: 3 -%}
+{%- capture w -%}{{ a.key }}{% for t in P.tools %}{% if t.apps contains a.key %} {{ t.key }}{% endif %}{% endfor %}{%- endcapture -%}
+<path class="wire" data-w="{{ w }}" d="M0,50 C62,50 38,{{ y }} 100,{{ y }}"/>
+{%- endfor -%}</svg>
+<h2 class="prog-h prog-h-apps">Applications: seven domains</h2>
+<ul class="apps">
+{%- for a in P.apps -%}
+{%- capture ts -%}{% for t in P.tools %}{% if t.apps contains a.key %}{{ t.key }} {% endif %}{% endfor %}{%- endcapture -%}
+<li><a class="app" data-k="{{ a.key }}" data-tools="{{ ts | strip }}" href="{{ '/research/' | relative_url }}#{{ a.key }}">{% include glyph.html key=a.key %}<span class="app-name">{{ a.name }}</span><span class="app-note">{{ a.note }}</span></a></li>
+{%- endfor -%}
+</ul>
+<p class="feedback"><span>{{ P.feedback }}</span></p>
+</section>

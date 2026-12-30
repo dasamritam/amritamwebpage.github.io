@@ -1,20 +1,12 @@
 # main links
 main:
-  - title: "Home"
-    url: https://amritamdas.com/
   - title: "Research"
-    url: https://amritamdas.com/research/
-  - title: "People"
-    url: https://amritamdas.com/lab/
+    url: /research/
   - title: "Publications"
-    url: https://amritamdas.com/publications/
+    url: /publications/
+  - title: "People"
+    url: /lab/
   - title: "Talks"
-    url: https://amritamdas.com/talks/
-  # - title: "About"
-  #   url: https://mmistakes.github.io/minimal-mistakes/about/
+    url: /talks/
   - title: "News"
     url: /year-archive/
-  # - title: "Sample Collections"
-  #   url: /collection-archive/
-  # - title: "Sitemap"
-  #   url: /sitemap/

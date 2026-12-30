@@ -2,16 +2,14 @@
 layout: archive
 title: "Talks"
 permalink: /talks/
-author_profile: true
-classes: wide
 ---
 
-### PhD Defense Talk
+## PhD defense talk
 
 - _Digital twin for controlling thermo-fluidic processes._\
   TU Eindhoven, Eindhoven, the Netherlands, November 2020. [[Slides](/files/Slides/Slides-phd.pdf)][[Video](https://www.youtube.com/watch?v=h9y8sntrbBI)]
 
-### Invited Seminars
+## Invited seminars
 
 - _Ode to +/- signs in feedback control._\
   CS Group, TU Eindhoven, Eindhoven, the Netherlands, July 2022. [[Slides](/files/Slides/Slides-tue.pdf)]
@@ -26,7 +24,7 @@ classes: wide
 - _Thermo-fluidic processes in spatially interconnected structures._\
   Canon Production Printing B.V., Venlo, The Netherlands, October 2018. [[Slides](/files/Slides/Slides-cpp.pdf)]
 
-### Conference Presentations
+## Conference presentations
 
 - _Learning Flows of Control Systems._\
   c3.ai DTI Workshop on Data, Learning, and Markets, Urbana, USA, October 2022. [[Poster](/files/Slides/DTI_Poster_Amritam_.pdf)]
@@ -45,9 +43,9 @@ classes: wide
 - _Optimal trajectory tracking control for automated guided Vehicles._\
   IFAC World Congress'17, Toulouse, France, July 2017. [[Slides](/files/Slides/Slides-ifac17.pdf)][[Poster](/files/Slides/Poster-ifac17.pdf)]
 
-## Talk Locations Map
+## Where the talks were
 
-<div id="talk-map" style="height: 400px; width: 100%; margin: 20px 0;"></div>
+<div id="talk-map"></div>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -172,9 +170,9 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 // Color coding for different talk types
 const colors = {
-    'PhD Defense': '#e74c3c',
-    'Invited Seminar': '#3498db',
-    'Conference': '#2ecc71'
+    'PhD Defense': '#5F3A96',
+    'Invited Seminar': '#1B4F9C',
+    'Conference': '#15694F'
 };
 
 // Add markers for each talk location

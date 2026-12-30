@@ -1,0 +1,78 @@
+# The research programme: four theoretical tools, one line, seven application domains.
+# The drawing on the home page, the Research page and the filters on the Publications
+# page are all generated from this file. Edit the text here and every page follows.
+
+line:
+  name: "Nonlinear multi-scale and multi-physics systems and control"
+  claim: "Systems whose physics spans scales and domains are kept whole: not gridded, not linearized, not split into pieces that are easy on their own."
+
+feedback: "Problems return to the theory: fault localisation, stimulation titration, surrogate speed"
+
+# brief: the line shown in the drawing. terms: the longer line on the Research page.
+# apps: the domains in which the tool has been used, in papers or in current projects.
+tools:
+  - key: t1
+    name: "Infinite-dimensional control systems"
+    short: "Infinite-dimensional control"
+    brief: "Partial integral equations, PIETOOLS"
+    terms: "Partial integral equations, PIETOOLS, distributed-parameter estimation"
+    text: "Coupled ODE and PDE systems are written as partial integral equations. Analysis and synthesis then become convex optimization over partial integral inequalities, with no discretization at any step."
+    apps: [print, fusion, fault]
+  - key: t2
+    name: "Data-enabled and physics-guided surrogate modeling"
+    short: "Surrogate modeling"
+    brief: "Neural operators, digital twins"
+    terms: "Neural operators, parameter-varying surrogates, soft sensors, digital twins"
+    text: "Models are identified or reduced with the physics held fixed. Flow functions, neural operators, parameter-varying surrogates and soft sensors carry their approximation guarantees into the closed loop."
+    apps: [clin, aero, print, fusion, semi, mecha, fault]
+  - key: t3
+    name: "Nonlinear frequency-domain tools"
+    short: "Nonlinear frequency domain"
+    brief: "Scaled relative graphs"
+    terms: "Scaled relative graphs, nonlinear bandwidth, reset control"
+    text: "Scaled relative graphs give nonlinear feedback an amplitude-dependent Bode diagram and a bandwidth. They extend circle-criterion arguments to general interconnections and to non-square systems with many inputs and outputs."
+    apps: [clin]
+  - key: t4
+    name: "Prescriptive control systems"
+    short: "Prescriptive control"
+    brief: "Stimulation settings, titration schedules"
+    terms: "Stimulation settings, titration schedules, patient-specific models"
+    text: "A clinician prescribes a stimulation setting, a dose, a titration schedule. Here that prescription is computed by control theory and carries a guarantee, instead of being found by trial on the patient."
+    apps: [clin]
+    # No published paper yet; these two are the results it builds on.
+    builds_on: [oscillations-in-mixed-feedback-systems, learning-flow-functions-of-spiking-systems]
+
+# note: a partner organisation (only ones already named on this website) or the main topic.
+apps:
+  - key: clin
+    name: "Clinical healthcare"
+    text: "Closed-loop deep brain stimulation and automated titration of stimulation parameters, studied in the Systems and Control for Health lab."
+    note: "Deep brain stimulation"
+  - key: aero
+    name: "Aerospace"
+    text: "Surrogate models of spacecraft dynamics and of fuel sloshing."
+    note: "European Space Agency"
+  - key: print
+    name: "Commercial printing"
+    text: "Thermo-fluidic control, soft sensing and paper transport, and digital twins of the fixation process."
+    note: "Canon Production Printing"
+    more: /research/Thermo-Fluidic-Control/
+    more_text: "Digital twins for thermo-fluidic processes"
+  - key: fusion
+    name: "Nuclear fusion"
+    text: "Estimation of transport parameters that vary in space, and thermal and optical analysis of high-power mirrors."
+    note: "DIFFER"
+  - key: semi
+    name: "Semiconductor equipment"
+    text: "Fault diagnosis in lithography machines, and physics-guided models for electromagnetic compatibility."
+    note: "ASML"
+  - key: mecha
+    name: "High-precision mechatronics"
+    text: "Estimation and trajectory control for vehicles, motion systems and drives."
+    note: "Automated and electric vehicles"
+  - key: fault
+    name: "Fault diagnosis"
+    text: "Faults located from measurements at the terminals alone, in electrical networks, lithography machines and additive manufacturing."
+    note: "KTH Royal Institute of Technology"
+    more: /research/nonlinear-systems-and-control/
+    more_text: "Collaborators on fault diagnosis"

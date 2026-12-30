@@ -20,7 +20,7 @@ title                    : "dr. ir. Amritam Das"
 title_separator          : "|"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : "Amritam Das"
-description              : "Assistant Professor of Spatio-Temporal Control Systems"
+description              : "Amritam Das, Assistant Professor at TU Eindhoven. Nonlinear multi-scale and multi-physics systems and control: the theory, the tools and seven application domains."
 url                      : https://amritamdas.com # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "dasamritam/amritamwebpage.github.io" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
@@ -84,7 +84,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : # Open Graph/Twitter default site image
+og_image                 : "/assets/site/share.png" # shown when a link to the site is shared
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -133,9 +133,9 @@ author:
     #- label: "Facebook"
     #  icon: "fab fa-fw fa-facebook-square"
     #  # url: "https://facebook.com/"
-    - label: "Gitlab"
-      icon: "fab fa-fw fa-gitlab"
-      url: "https://github.com/"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/dasamritam"
     #- label: "Instagram"
     #  icon: "fab fa-fw fa-instagram"
     #  # url: "https://instagram.com/"
