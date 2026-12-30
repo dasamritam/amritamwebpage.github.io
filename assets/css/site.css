@@ -188,8 +188,10 @@ main{max-width:84rem;margin-inline:auto;padding-inline:var(--gut)}
 .article>.prose-wide{max-width:none}
 .prose-wide>*{max-width:46em}
 .prose-wide>#talk-map{max-width:none}
-.prose img{max-height:36rem;width:auto}
+.prose img:not([width]){max-height:36rem;width:auto}
 .prose img[width]{height:auto}
+.prose img[src*="/brands/"]{display:inline-block;vertical-align:-.2em}
+@media (prefers-color-scheme:dark){.prose img[src*="/brands/"]{filter:invert(1)}}
 .post-nav{margin-top:3.5rem;display:grid;gap:.3rem;justify-items:start}
 #talk-map{height:min(28rem,70vh);isolation:isolate}
 

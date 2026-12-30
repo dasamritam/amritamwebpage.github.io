@@ -1,24 +1,24 @@
 {%- comment -%}
 The newest papers for one tool or one domain, each title once.
 include.tool or include.app selects; include.limit caps; include.mark shows tool marks.
-Leaves the full count in paper_count.
+Leaves in paper_count the number of entries that the filter on the Publications page shows.
 {%- endcomment -%}
 {%- capture blob -%}{%- include_cached papers-blob.html -%}{%- endcapture -%}
 {%- assign recs = blob | split: "@@@" -%}
 {%- assign order = "Journals,Conferences,Book Chapters,PhD Thesis,Other,Preprints" | split: "," -%}
-{%- assign seen = "|" -%}{%- capture keep -%}
+{%- assign seen = "|" -%}{%- assign paper_count = 0 -%}{%- capture keep -%}
 {%- for o in order -%}{%- for r in recs -%}{%- assign g = r | split: "|||" -%}
   {%- if g[1] == o -%}
     {%- assign hit = true -%}
     {%- if include.tool and g[7] != include.tool -%}{%- assign hit = false -%}{%- endif -%}
     {%- if include.app -%}{%- assign dl = g[8] | split: " " -%}{%- unless dl contains include.app -%}{%- assign hit = false -%}{%- endunless -%}{%- endif -%}
+    {%- if hit -%}{%- assign paper_count = paper_count | plus: 1 -%}{%- endif -%}
     {%- capture tag -%}|{{ g[2] }}|{%- endcapture -%}
     {%- if seen contains tag -%}{%- assign hit = false -%}{%- endif -%}
     {%- if hit -%}{%- assign seen = seen | append: g[2] | append: "|" -%}{%- assign rank = 9 | minus: forloop.parentloop.index -%}{{ g[0] }}{{ rank }}~~~{{ r }}@@@{%- endif -%}
   {%- endif -%}
 {%- endfor -%}{%- endfor -%}{%- endcapture -%}
 {%- assign kept = keep | split: "@@@" | sort | reverse -%}
-{%- assign paper_count = kept.size -%}
 {%- assign cap = include.limit | default: 99 -%}
 {%- if paper_count > 0 -%}<ul class="papers">
 {%- for k in kept limit: cap -%}{%- assign rec = k | split: "~~~" | last -%}{%- include paper.html rec=rec mark=include.mark -%}{%- endfor -%}
