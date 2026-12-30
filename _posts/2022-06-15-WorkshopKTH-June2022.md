@@ -14,4 +14,4 @@ For the list of speakers, program schedule, and registration, please visit the w
 
 -------------------------
 Group photo at the event
-![2022preworkshop](/assets/2022Stockholm-PreWorkshop.jpg)
+![2022preworkshop](/assets/site/workshop-stockholm.webp)
